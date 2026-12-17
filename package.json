@@ -1,0 +1,29 @@
+{
+  "name": "nixifer",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Read-only Persian (RTL) web app aggregating discounted grocery offers across Iranian platforms: snapp.market, okala.com, tapsi.markets, digikalajet.com",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format:write": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "build": "npm run build --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.1"
+  }
+}
