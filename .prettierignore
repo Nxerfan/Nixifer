@@ -1,0 +1,9 @@
+package-lock.json
+node_modules/
+dist/
+.next/
+coverage/
+
+# Markdown docs are hand-maintained; prettier would reflow Persian RTL prose
+# and realign every table, creating noisy diffs on content changes.
+*.md
