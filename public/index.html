@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>نیکسیفر — تجمیع‌گر تخفیف فروشگاه‌های آنلاین ایران</title>
+    <meta
+      name="description"
+      content="نیکسیفر پایش‌گر فقط‌خواندنیِ تخفیف و قیمت برای اسنپ‌مارکت، اکالا، تپسی مارکت و دیجی‌کالا جت است؛ با رابط کاربری فارسی و راست‌به‌چپ."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310b981'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' font-weight='bold' text-anchor='middle' fill='%23052e16'%3EN%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b1118;
+        --surface: #121a24;
+        --surface-2: #1a2430;
+        --border: #233446;
+        --text: #e8eff6;
+        --muted: #9db0c0;
+        --accent: #34d399;
+        --accent-ink: #052e16;
+        --accent-soft: rgba(52, 211, 153, 0.12);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(900px 420px at 88% -8%, rgba(52, 211, 153, 0.09), transparent 60%),
+          var(--bg);
+        color: var(--text);
+        font-family: Vazirmatn, "Segoe UI", Tahoma, Arial, sans-serif;
+        line-height: 2;
+      }
+      .container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 20px 20px 64px;
+      }
+      a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      code {
+        direction: ltr;
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 1px 7px;
+        font-size: 0.8em;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 10px 0;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .brand-mark {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        background: linear-gradient(135deg, #10b981, #059669);
+        color: var(--accent-ink);
+        font-weight: 800;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+      .topbar-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 0.9rem;
+      }
+      .topbar-links img {
+        height: 22px;
+        display: block;
+      }
+      .hero {
+        text-align: center;
+        padding: 56px 0 24px;
+      }
+      .pill {
+        display: inline-block;
+        padding: 6px 16px;
+        border-radius: 999px;
+        background: var(--accent-soft);
+        border: 1px solid rgba(52, 211, 153, 0.35);
+        color: var(--accent);
+        font-size: 0.85rem;
+        font-weight: 500;
+      }
+      h1 {
+        margin: 18px 0 8px;
+        font-size: clamp(2rem, 6vw, 2.9rem);
+        font-weight: 800;
+        line-height: 1.4;
+      }
+      .latin {
+        color: var(--accent);
+        font-size: 0.5em;
+        font-weight: 700;
+        letter-spacing: 1px;
+        vertical-align: middle;
+        margin-inline-start: 10px;
+      }
+      .lead {
+        margin: 0 auto;
+        max-width: 62ch;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      section {
+        margin-top: 44px;
+      }
+      h2 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        border-inline-start: 3px solid var(--accent);
+        padding-inline-start: 12px;
+        margin: 0 0 18px;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+        gap: 14px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .card h3 {
+        margin: 0 0 4px;
+        font-size: 1.02rem;
+        font-weight: 700;
+      }
+      .domain {
+        display: inline-block;
+        color: var(--muted);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        font-size: 0.82rem;
+      }
+      .chip {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 2px 12px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 500;
+      }
+      .chip-queued {
+        background: var(--surface-2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+      }
+      .chip-first {
+        background: var(--accent-soft);
+        border: 1px solid rgba(52, 211, 153, 0.4);
+        color: var(--accent);
+      }
+      .card p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 0.92rem;
+        line-height: 1.9;
+      }
+      .rules,
+      .plain-list,
+      .docs-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: 10px;
+      }
+      .rules li,
+      .docs-list li {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+      }
+      .plain-list li {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      .plain-list li::marker {
+        color: var(--accent);
+      }
+      .docs-list .desc {
+        color: var(--muted);
+      }
+      footer {
+        margin-top: 56px;
+        padding-top: 20px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 0.85rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header class="topbar">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          نیکسیفر
+        </span>
+        <nav class="topbar-links" aria-label="پیوندهای مخزن">
+          <a href="https://github.com/Nxerfan/Nixifer" dir="ltr" lang="en">GitHub</a>
+          <a
+            href="https://github.com/Nxerfan/Nixifer/actions/workflows/ci.yml"
+            title="وضعیت CI در گیت‌هاب"
+          >
+            <img
+              src="https://github.com/Nxerfan/Nixifer/actions/workflows/ci.yml/badge.svg"
+              alt="وضعیت CI"
+            />
+          </a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <span class="pill"
+            >وضعیت: اسکلت زیرساخت مستقر شده — توسعه طبق برنامهٔ پیاده‌سازی ادامه دارد</span
+          >
+          <h1>نیکسیفر<span class="latin" dir="ltr" lang="en">Nixifer</span></h1>
+          <p class="lead">
+            پایش‌گر فقط‌خواندنیِ تخفیف و قیمت برای فروشگاه‌های آنلاین ایران؛ با رابط کاربری کاملاً
+            فارسی، شفاف در نمایش وضعیت داده‌ها و مطابق با قواعد هر پلتفرم.
+          </p>
+        </section>
+
+        <section>
+          <h2>پلتفرم‌های هدف</h2>
+          <div class="grid">
+            <article class="card">
+              <h3>اسنپ‌مارکت</h3>
+              <span class="domain" dir="ltr" lang="en">snapp.market</span>
+              <div><span class="chip chip-first">اولین هدف پیاده‌سازی</span></div>
+              <p>
+                پیاده‌سازی با «حالت مهمان» و فلگ
+                <code dir="ltr" lang="en">FEATURE_SNAPP_GUEST</code> آغاز می‌شود.
+              </p>
+            </article>
+            <article class="card">
+              <h3>اکالا</h3>
+              <span class="domain" dir="ltr" lang="en">okala.com</span>
+              <div><span class="chip chip-queued">در صف پیاده‌سازی</span></div>
+              <p>فعال‌سازی مشروط به بررسی آستانه‌های حقوقی و شرایط استفاده است.</p>
+            </article>
+            <article class="card">
+              <h3>تپسی مارکت</h3>
+              <span class="domain" dir="ltr" lang="en">tapsi.markets</span>
+              <div><span class="chip chip-queued">در صف پیاده‌سازی</span></div>
+              <p>پس از آماده‌شدن هسته و زیرساخت همگام‌سازی فعال می‌شود.</p>
+            </article>
+            <article class="card">
+              <h3>دیجی‌کالا جت</h3>
+              <span class="domain" dir="ltr" lang="en">digikalajet.com</span>
+              <div><span class="chip chip-queued">در صف پیاده‌سازی</span></div>
+              <p>پس از آماده‌شدن هسته و زیرساخت همگام‌سازی فعال می‌شود.</p>
+            </article>
+          </div>
+        </section>
+
+        <section>
+          <h2>خطوط قرمز پروژه</h2>
+          <ul class="rules">
+            <li>
+              دسترسی فقط‌خواندنی است؛ هیچ اقدامی از طرف کاربر (خرید، ثبت‌نام، تغییر تنظیمات) انجام
+              نمی‌شود.
+            </li>
+            <li>از هیچ ابزار دور زدن محدودیت، مکانیزم ضدبات یا احراز هویت جعلی استفاده نمی‌شود.</li>
+            <li>به robots.txt و شرایط استفادهٔ هر پلتفرم احترام کامل گذاشته می‌شود.</li>
+            <li>
+              هیچ کلید، رمز یا توکن واقعی وارد مخزن نمی‌شود؛ همهٔ مقادیر از طریق متغیرهای محیطی تأمین
+              می‌شوند.
+            </li>
+            <li>
+              در CI هیچ ترافیک واقعی به پلتفرم‌ها زده نمی‌شود؛ تست‌ها فقط با fixtureهای ضبط‌شده و
+              بی‌شناسنامه اجرا می‌شوند.
+            </li>
+            <li>
+              وضعیت داده‌ها شفاف نمایش داده می‌شود؛ دادهٔ نامطمئن هرگز به‌عنوان تخفیف تأییدشده نشان
+              داده نمی‌شود.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>معماری در یک نگاه</h2>
+          <ul class="plain-list">
+            <li>Monorepo با npm workspaces و TypeScript سرتاسری روی Node 22+</li>
+            <li>CI چهارمرحله‌ای: lint، بررسی قالب‌بندی، بررسی نوع و build</li>
+            <li>
+              PostgreSQL (Neon) تنها منبع حقیقت داده‌هاست؛ صف کار، اجاره‌های همزمانی و اسنپ‌شات‌ها
+              همگی در پایگاه داده ذخیره می‌شوند
+            </li>
+            <li>
+              همگام‌سازی نشست‌دار روی worker خارجی با IP خروجی ایران اجرا می‌شود؛ وب‌اپ هرگز مستقیماً
+              به پلتفرم‌ها درخواست نمی‌زند و فقط اسنپ‌شات‌های commit‌شده را می‌خواند
+            </li>
+            <li>رابط کاربری فارسی و راست‌به‌چپ بر پایهٔ Next.js (در حال توسعه در apps/web)</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>مستندات</h2>
+          <ul class="docs-list">
+            <li>
+              <a href="https://github.com/Nxerfan/Nixifer/blob/main/README.md" dir="ltr" lang="en"
+                >README.md</a
+              >
+              — <span class="desc">معرفی کامل، معماری، خطوط قرمز و راهنمای شروع</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Nxerfan/Nixifer/blob/main/docs/implementation-plan.md"
+                dir="ltr"
+                lang="en"
+                >docs/implementation-plan.md</a
+              >
+              — <span class="desc">برنامهٔ پیاده‌سازی، قراردادهای فنی و نقشهٔ راه PRها</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Nxerfan/Nixifer/blob/main/docs/open-questions.md"
+                dir="ltr"
+                lang="en"
+                >docs/open-questions.md</a
+              >
+              — <span class="desc">ثبت سؤالات باز؛ هیچ چیز بدون شواهد ساختگی مستند نمی‌شود</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Nxerfan/Nixifer/blob/main/docs/deployment.md"
+                dir="ltr"
+                lang="en"
+                >docs/deployment.md</a
+              >
+              — <span class="desc">نحوهٔ استقرار فعلی و برنامهٔ گذار به استقرار اصلی</span>
+            </li>
+            <li>
+              <a
+                href="https://github.com/Nxerfan/Nixifer/blob/main/LICENSE-POLICY.md"
+                dir="ltr"
+                lang="en"
+                >LICENSE-POLICY.md</a
+              >
+              — <span class="desc">سیاست مجوز پروژه و مجوز وابستگی‌های مجاز</span>
+            </li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>
+          مجوز Apache-2.0 · نسخهٔ 0.0.0 · مخزن:
+          <a href="https://github.com/Nxerfan/Nixifer" dir="ltr" lang="en">Nxerfan/Nixifer</a>
+        </p>
+        <p>
+          این صفحه خروجی استقرار موقت است؛ رابط کاربری اصلی (Next.js در apps/web) در ادامهٔ نقشهٔ راه
+          جایگزین آن می‌شود.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
